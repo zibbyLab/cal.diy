@@ -112,43 +112,41 @@ function EventTypeSingleLayout({
       }
       CTA={
         <div className="flex items-center justify-end">
-          {!formMethods.getValues("metadata")?.managedEventConfig && (
-            <>
-              <div
-                className={classNames(
-                  "hidden cursor-pointer items-center rounded-md transition sm:hover:bg-cal-muted",
-                  formMethods.watch("hidden") ? "pl-2" : "",
-                  "lg:flex"
-                )}>
-                {formMethods.watch("hidden") && (
-                  <Skeleton
-                    as={Label}
-                    htmlFor="hiddenSwitch"
-                    className="mt-2 hidden cursor-pointer self-center whitespace-nowrap pr-2 sm:inline">
-                    {t("hidden")}
-                  </Skeleton>
-                )}
-                <Tooltip
-                  sideOffset={4}
-                  content={
-                    formMethods.watch("hidden") ? t("show_eventtype_on_profile") : t("hide_from_profile")
-                  }
-                  side="bottom">
-                  <div className="self-center rounded-md">
-                    <Switch
-                      id="hiddenSwitch"
-                      disabled={eventTypesLockedByOrg}
-                      checked={!formMethods.watch("hidden")}
-                      onCheckedChange={(e) => {
-                        formMethods.setValue("hidden", !e, { shouldDirty: true });
-                      }}
-                    />
-                  </div>
-                </Tooltip>
-              </div>
-              <VerticalDivider className="hidden lg:block" />
-            </>
-          )}
+          <>
+            <div
+              className={classNames(
+                "hidden cursor-pointer items-center rounded-md transition sm:hover:bg-cal-muted",
+                formMethods.watch("hidden") ? "pl-2" : "",
+                "lg:flex"
+              )}>
+              {formMethods.watch("hidden") && (
+                <Skeleton
+                  as={Label}
+                  htmlFor="hiddenSwitch"
+                  className="mt-2 hidden cursor-pointer self-center whitespace-nowrap pr-2 sm:inline">
+                  {t("hidden")}
+                </Skeleton>
+              )}
+              <Tooltip
+                sideOffset={4}
+                content={
+                  formMethods.watch("hidden") ? t("show_eventtype_on_profile") : t("hide_from_profile")
+                }
+                side="bottom">
+                <div className="self-center rounded-md">
+                  <Switch
+                    id="hiddenSwitch"
+                    disabled={eventTypesLockedByOrg}
+                    checked={!formMethods.watch("hidden")}
+                    onCheckedChange={(e) => {
+                      formMethods.setValue("hidden", !e, { shouldDirty: true });
+                    }}
+                  />
+                </div>
+              </Tooltip>
+            </div>
+            <VerticalDivider className="hidden lg:block" />
+          </>
 
           {/* TODO: Figure out why combined isnt working - works in storybook */}
           <ButtonGroup combined containerProps={{ className: "border-default hidden lg:flex" }}>
